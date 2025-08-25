@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <style>
+    body {
+      background-color: #121212;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    button {
+      background: linear-gradient(145deg, #3a003a, #1c001c);
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      padding: 20px 30px;
+      border-radius: 12px; /* biar kubus tapi elegan */
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+    }
+
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video disembunyiin, cuma buat ambil suara -->
+  <video id="player" style="display: none;">
+    <source src="https://files.catbox.moe/k6mk0v.mp4" type="video/mp4">
+  </video>
+
+  <!-- Tombol Play/Pause -->
+  <button id="playBtn" onclick="toggleMusic()">PLAY MUSIC NYA BRO 😎</button>
+
+  <script>
+    const player = document.getElementById("player");
+    const playBtn = document.getElementById("playBtn");
+
+    function toggleMusic() {
+      if (player.paused) {
+        player.play();
+        playBtn.textContent = "PAUSE MUSIC BRO 😎";
+      } else {
+        player.pause();
+        playBtn.textContent = "PLAY MUSIC NYA BRO 😎";
+      }
+    }
+  </script>
+
+</body>
+</html>
